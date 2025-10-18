@@ -1,0 +1,27 @@
+POST http://127.0.0.1:8080/v1/transit/keys/test-key
+X-Vault-Token: root
+Content-Type: application/json
+
+{
+  "type": "kyber512"
+}
+
+###
+
+POST http://127.0.0.1:8080/v1/transit/encrypt/test-key
+X-Vault-Token: root
+Content-Type: application/json
+
+{
+  "plaintext": "c2VjcmV0LXRleHQ="
+}
+
+###
+
+POST http://127.0.0.1:8080/v1/transit/decrypt/test-key
+X-Vault-Token: root
+Content-Type: application/json
+
+{
+  "ciphertext": "vault:v1:EtyXngQvMyxv1wz8Ir8NGks7YzuSP7+uMxkb"
+}

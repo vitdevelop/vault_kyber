@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  vault:
+    image: vault:1.13.3
+    container_name: vault-dev
+    ports:
+      - "8200:8200"
+    environment:
+      VAULT_DEV_ROOT_TOKEN_ID: root
+      VAULT_DEV_LISTEN_ADDRESS: "0.0.0.0:8200"
+    cap_add:
+      - IPC_LOCK
+    command: vault server -dev
+    networks:
+      - vault-net
+
+  vault-setup:
+    image: vault:1.13.3
+    depends_on:
+      - vault
+    entrypoint: [ "/bin/sh", "-c" ]
+    command: |
+      "
+      export VAULT_ADDR=http://vault:8200;
+      export VAULT_TOKEN=root;
+
+      vault status;
+
+      echo 'Enabling transit engine...';
+      vault secrets enable transit;
+
+      echo 'Transit setup complete.';
+      "
+    networks:
+      - vault-net
+
+networks:
+  vault-net:
+    driver: bridge
